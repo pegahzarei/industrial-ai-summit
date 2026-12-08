@@ -491,7 +491,7 @@
     tip.addEventListener('pointerleave', () => { overTip = false; hideT = setTimeout(() => { hideT = 0; if (!overTip) { hover = -1; } }, 350); }); }
 
   /* the tour plays by itself on wide screens; scrolling passes straight through it to the page below */
-  const story = $('#story'), NC = CITIES.length, DWELL = 6500;
+  const story = $('#story'), NC = CITIES.length, DWELL = 3000;
   let tourEl = 0, tourPrev = 0;
   const tourTick = now => {
     const dt = tourPrev ? Math.min(100, now - tourPrev) : 0; tourPrev = now;
