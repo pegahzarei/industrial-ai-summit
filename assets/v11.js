@@ -350,7 +350,7 @@
     hud.classList.remove('swap'); void hud.offsetWidth; hud.classList.add('swap'); };
 
   const t0 = performance.now();
-  let lastInteract = 0, tourAt = 0, tourI = 0, anim = null, tipI = -1;
+  let lastInteract = -Infinity, tourAt = 0, tourI = 0, anim = null, tipI = -1;
   const goTo = (i, ms = 2000) => {
     const c = CITIES[i], prevF = focus; focus = i;
     let ty = -c.lon * D2R - (wide() ? .08 : 0); while (ty - yaw > Math.PI) ty -= 2 * Math.PI; while (yaw - ty > Math.PI) ty += 2 * Math.PI;
@@ -491,7 +491,7 @@
     tip.addEventListener('pointerleave', () => { overTip = false; hideT = setTimeout(() => { hideT = 0; if (!overTip) { hover = -1; } }, 350); }); }
 
   /* the tour plays by itself on wide screens; scrolling passes straight through it to the page below */
-  const story = $('#story'), NC = CITIES.length, DWELL = 3000;
+  const story = $('#story'), NC = CITIES.length, DWELL = 5000;
   let tourEl = 0, tourPrev = 0;
   const tourTick = now => {
     const dt = tourPrev ? Math.min(100, now - tourPrev) : 0; tourPrev = now;
